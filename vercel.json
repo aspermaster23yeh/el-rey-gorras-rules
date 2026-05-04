@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/eliminar-cuenta",
+      "destination": "/delete-account",
+      "permanent": true
+    }
+  ]
+}
