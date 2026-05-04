@@ -1,0 +1,633 @@
+---
+const siteName = "El Rey Gorras Club";
+const siteUrl = "https://elreygorrasclub.com/";
+const supportPhone = "+523112557115";
+const supportPhoneView = "+52 311 255 7115";
+const supportEmail = "soporte@elreygorrasclub.com";
+const privacyLastUpdate = "[DD/MM/AAAA]";
+const supportHours = "[Lun a Vie, 10:00 a 19:00 hrs]";
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacidad y Soporte | {siteName}</title>
+    <meta
+      name="description"
+      content="Conoce cómo protegemos tus datos y recibe atención rápida en El Rey Gorras Club. Política de privacidad clara y soporte inmediato por WhatsApp, teléfono o correo."
+    />
+    <meta property="og:title" content={`Privacidad y Soporte | ${siteName}`} />
+    <meta
+      property="og:description"
+      content="Tu privacidad y tu experiencia son prioridad. Consulta nuestra política y contacta soporte al instante."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:site_name" content={siteName} />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #070707;
+        --surface: #111214;
+        --surface-2: #181a1f;
+        --stroke: #2b2d33;
+        --text-main: #f4f4f5;
+        --text-muted: #b8bac1;
+        --accent: #e30613;
+        --accent-hover: #bf0611;
+        --success: #22c55e;
+        --radius-lg: 20px;
+        --radius-md: 14px;
+        --shadow: 0 16px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: radial-gradient(circle at top, #151515 0%, #070707 45%);
+        color: var(--text-main);
+        line-height: 1.6;
+        font-size: 16px;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .container {
+        width: min(1120px, 92vw);
+        margin: 0 auto;
+      }
+
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(12px);
+        background: rgba(8, 8, 8, 0.88);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 74px;
+      }
+
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .brand span {
+        color: var(--accent);
+      }
+
+      .nav {
+        display: flex;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav a {
+        text-decoration: none;
+        color: var(--text-muted);
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 0.55rem 0.8rem;
+        border-radius: 999px;
+      }
+
+      .nav a:hover,
+      .nav a:focus-visible {
+        color: var(--text-main);
+        background: #1f2229;
+        outline: none;
+      }
+
+      .nav a.active {
+        color: var(--text-main);
+        background: #20222a;
+      }
+
+      main {
+        padding: 1.2rem 0 2.5rem;
+      }
+
+      section {
+        scroll-margin-top: 96px;
+      }
+
+      .hero {
+        margin-top: 1rem;
+        padding: 2rem 1.2rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--stroke);
+        background: linear-gradient(160deg, #141519 0%, #0e0f12 65%);
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .hero h1 {
+        margin: 0.8rem 0 0.8rem;
+        font-size: clamp(1.9rem, 7vw, 3rem);
+        line-height: 1.1;
+        max-width: 20ch;
+      }
+
+      .hero p {
+        margin: 0 0 1.4rem;
+        color: var(--text-muted);
+        max-width: 58ch;
+      }
+
+      .cta-row {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        border: 1px solid transparent;
+        border-radius: 999px;
+        padding: 0.8rem 1.15rem;
+        text-decoration: none;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        transition: transform 150ms ease, background 150ms ease;
+      }
+
+      .btn:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 2px;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        border-color: #323640;
+        color: var(--text-main);
+      }
+
+      .btn-secondary:hover {
+        background: #181a20;
+      }
+
+      .section-title {
+        margin: 2.2rem 0 0.7rem;
+        font-size: clamp(1.45rem, 5.5vw, 2.1rem);
+        line-height: 1.2;
+      }
+
+      .section-lead {
+        margin: 0 0 1.2rem;
+        color: var(--text-muted);
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--stroke);
+        border-radius: var(--radius-lg);
+        padding: 1.2rem;
+        box-shadow: var(--shadow);
+      }
+
+      .privacy-grid {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .privacy-item {
+        border: 1px solid #282b31;
+        background: var(--surface-2);
+        border-radius: var(--radius-md);
+        padding: 0.95rem;
+      }
+
+      .privacy-item h3 {
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      .privacy-item p {
+        margin: 0.45rem 0 0;
+        color: var(--text-muted);
+      }
+
+      .stamp {
+        margin-top: 1rem;
+        font-size: 0.94rem;
+        color: var(--text-muted);
+      }
+
+      .support-grid {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .channel {
+        border: 1px solid #2e3138;
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        background: linear-gradient(180deg, #17191e 0%, #121418 100%);
+      }
+
+      .channel h3 {
+        margin: 0 0 0.2rem;
+      }
+
+      .channel p {
+        margin: 0;
+        color: var(--text-muted);
+      }
+
+      .channel .meta {
+        margin: 0.65rem 0 0.8rem;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      .highlight-line {
+        margin-top: 1rem;
+        padding: 0.8rem 1rem;
+        border-radius: 12px;
+        background: rgba(34, 197, 94, 0.12);
+        border: 1px solid rgba(34, 197, 94, 0.35);
+        color: #dcfce7;
+        font-weight: 600;
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .faq-item {
+        border: 1px solid #2b2f36;
+        border-radius: 12px;
+        background: #121419;
+        overflow: clip;
+      }
+
+      .faq-question {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        color: var(--text-main);
+        border: none;
+        padding: 0.95rem 1rem;
+        font: inherit;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+      }
+
+      .faq-question:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: -3px;
+      }
+
+      .faq-answer {
+        margin: 0;
+        color: var(--text-muted);
+        padding: 0 1rem 1rem;
+        display: none;
+      }
+
+      .faq-item.open .faq-answer {
+        display: block;
+      }
+
+      .faq-mark {
+        color: var(--accent);
+        font-size: 1.1rem;
+      }
+
+      footer {
+        margin-top: 2.4rem;
+        border-top: 1px solid #23262d;
+        padding: 1.3rem 0 2.2rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        color: var(--text-muted);
+        font-size: 0.94rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+      }
+
+      .footer-links a {
+        color: var(--text-main);
+      }
+
+      @media (min-width: 720px) {
+        .hero {
+          padding: 2.4rem;
+        }
+
+        .privacy-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .support-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio">El Rey <span>Gorras Club</span></a>
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#privacidad">Privacidad</a>
+          <a href="#soporte">Soporte</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="inicio" class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Transparencia y atención rápida</p>
+        <h1 id="hero-title">Tu privacidad y tu experiencia son prioridad</h1>
+        <p>
+          En {siteName} cuidamos tus datos con claridad, sin letras chiquitas,
+          y te acompañamos con soporte humano para resolver cualquier duda.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-secondary" href="#privacidad">Ver política</a>
+          <a
+            class="btn btn-primary"
+            href={`https://wa.me/${supportPhone}?text=Hola%2C%20necesito%20ayuda%20con%20El%20Rey%20Gorras%20Club`}
+            target="_blank"
+            rel="noreferrer"
+            >Contactar soporte</a
+          >
+        </div>
+      </section>
+
+      <section id="privacidad" aria-labelledby="privacy-title">
+        <h2 class="section-title" id="privacy-title">Política de Privacidad</h2>
+        <p class="section-lead">
+          Aquí te explicamos de forma simple qué datos usamos, por qué los
+          usamos y cómo puedes tener control sobre tu información.
+        </p>
+        <div class="card">
+          <div class="privacy-grid">
+            <article class="privacy-item">
+              <h3>Responsable del tratamiento</h3>
+              <p>[Nombre legal o razón social de la empresa responsable].</p>
+            </article>
+            <article class="privacy-item">
+              <h3>Datos recopilados</h3>
+              <p>
+                Nombre, teléfono, correo, actividad de cuenta y datos técnicos
+                mínimos para que la app funcione correctamente.
+              </p>
+            </article>
+            <article class="privacy-item">
+              <h3>Uso de datos</h3>
+              <p>
+                Gestionar tu cuenta, calcular puntos, habilitar canjes, mejorar
+                la experiencia y enviarte avisos importantes del servicio.
+              </p>
+            </article>
+            <article class="privacy-item">
+              <h3>Compartición con terceros</h3>
+              <p>
+                Solo cuando es necesario para operar el servicio (por ejemplo,
+                proveedores tecnológicos) o por obligación legal.
+              </p>
+            </article>
+            <article class="privacy-item">
+              <h3>Seguridad de la información</h3>
+              <p>
+                Aplicamos medidas técnicas y administrativas para proteger tus
+                datos contra accesos no autorizados y uso indebido.
+              </p>
+            </article>
+            <article class="privacy-item">
+              <h3>Derechos del usuario</h3>
+              <p>
+                Puedes solicitar acceso, rectificación, actualización o
+                eliminación de tu cuenta y datos.
+              </p>
+            </article>
+            <article class="privacy-item">
+              <h3>Contacto para privacidad</h3>
+              <p>
+                Correo: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+              </p>
+            </article>
+          </div>
+          <p class="stamp">Última actualización: {privacyLastUpdate}</p>
+        </div>
+      </section>
+
+      <section id="soporte" aria-labelledby="support-title">
+        <h2 class="section-title" id="support-title">Soporte</h2>
+        <p class="section-lead">
+          Estamos listos para ayudarte por el canal que te resulte más cómodo.
+          Respuesta rápida en horario de atención.
+        </p>
+        <div class="card">
+          <div class="support-grid">
+            <article class="channel">
+              <h3>WhatsApp</h3>
+              <p>Atención directa para dudas y seguimiento.</p>
+              <p class="meta">{supportPhoneView}</p>
+              <a
+                class="btn btn-primary"
+                href={`https://wa.me/${supportPhone}?text=Hola%2C%20necesito%20soporte`}
+                target="_blank"
+                rel="noreferrer"
+                >Contactar por WhatsApp</a
+              >
+            </article>
+            <article class="channel">
+              <h3>Teléfono</h3>
+              <p>Llamada directa con nuestro equipo.</p>
+              <p class="meta">{supportPhoneView}</p>
+              <a class="btn btn-secondary" href={`tel:${supportPhone}`}
+                >Llamar ahora</a
+              >
+            </article>
+            <article class="channel">
+              <h3>Correo electrónico</h3>
+              <p>Ideal para solicitudes detalladas o seguimiento formal.</p>
+              <p class="meta">{supportEmail}</p>
+              <a class="btn btn-secondary" href={`mailto:${supportEmail}`}
+                >Enviar correo</a
+              >
+            </article>
+          </div>
+          <p class="highlight-line">
+            Horario de atención: {supportHours} · Tiempo estimado de respuesta:
+            [30 a 120 minutos en horario hábil].
+          </p>
+        </div>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-title">
+        <h2 class="section-title" id="faq-title">Preguntas frecuentes</h2>
+        <p class="section-lead">
+          Respuestas rápidas sobre puntos, canjes, tu cuenta y privacidad.
+        </p>
+        <div class="faq-list">
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              ¿Cómo acumulo puntos o sellos?
+              <span class="faq-mark">+</span>
+            </button>
+            <p class="faq-answer">
+              Se acumulan automáticamente al registrar compras válidas en
+              sucursal. Si no se reflejan, contáctanos por WhatsApp para revisar
+              tu historial.
+            </p>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              ¿Cómo canjeo mis beneficios?
+              <span class="faq-mark">+</span>
+            </button>
+            <p class="faq-answer">
+              Cuando cumplas los requisitos del nivel o recompensa, verás la
+              opción de canje en la app y podrás mostrar tu código al personal.
+            </p>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              ¿Qué hago si no puedo entrar a mi cuenta?
+              <span class="faq-mark">+</span>
+            </button>
+            <p class="faq-answer">
+              Verifica tu número y código SMS. Si el problema continúa,
+              escríbenos para ayudarte a recuperar el acceso.
+            </p>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              ¿Puedo solicitar eliminar mi cuenta?
+              <span class="faq-mark">+</span>
+            </button>
+            <p class="faq-answer">
+              Sí. Puedes solicitar eliminación de cuenta y datos desde soporte.
+              Te confirmaremos el proceso y tiempos aplicables.
+            </p>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              ¿Comparten mis datos personales?
+              <span class="faq-mark">+</span>
+            </button>
+            <p class="faq-answer">
+              No vendemos tus datos. Solo podríamos compartirlos con proveedores
+              necesarios para operar la app o por requerimiento legal.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <p><strong>{siteName}</strong> · [Aviso legal editable]</p>
+        <div class="footer-links">
+          <a href="#privacidad">Privacidad</a>
+          <a href="#soporte">Soporte</a>
+          <a
+            href={`https://wa.me/${supportPhone}?text=Hola%2C%20necesito%20soporte`}
+            target="_blank"
+            rel="noreferrer">WhatsApp</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const navLinks = Array.from(document.querySelectorAll(".nav a"));
+      const sections = navLinks
+        .map((link) => document.querySelector(link.getAttribute("href") || ""))
+        .filter((section): section is Element => section instanceof Element);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            navLinks.forEach((link) => {
+              const isActive =
+                link.getAttribute("href") === `#${entry.target.id}`;
+              link.classList.toggle("active", isActive);
+            });
+          }
+        },
+        { rootMargin: "-45% 0px -45% 0px", threshold: 0.1 }
+      );
+
+      sections.forEach((section) => observer.observe(section));
+
+      document.querySelectorAll(".faq-question").forEach((button) => {
+        button.addEventListener("click", () => {
+          const item = button.closest(".faq-item");
+          if (!item) return;
+          const isOpen = item.classList.toggle("open");
+          button.setAttribute("aria-expanded", String(isOpen));
+          const marker = button.querySelector(".faq-mark");
+          if (marker) marker.textContent = isOpen ? "−" : "+";
+        });
+      });
+    </script>
+  </body>
+</html>
